@@ -1,56 +1,45 @@
 # WebCraft Intelligence
 
-A practical framework for distinctive, accessible websites built with AI coding agents.
+A creative field guide for building distinctive, useful websites with AI coding agents.
 
-## Interactive field guide
-
-The guide is a Vite + React app rebuilt around the supplied PDF's sequence: **Designer → Animator → Library**.
-
-### Local development
-
+## Local development
 ```bash
 npm install
 npm run dev
 ```
 
-### Production build
-
+## Production build
 ```bash
 npm run build
 npm run preview
 ```
 
 ## Stack
+- React 19 + Vite
+- React Three Fiber 9 + Three.js + Drei for the interactive procedural 3D sculpture
+- GSAP + ScrollTrigger for page choreography and reveal transitions
+- Lucide React for interface icons
+- Web Audio API for optional interface tones (off by default)
 
-- React + Vite
-- GSAP + ScrollTrigger for scroll choreography
-- ThreeUI Community + Three.js for the ready-made WebGL visual
-- Lucide React icons
-- Web Audio API for five generated UI cues: tap, select, copy, complete and open
+React Three Fiber 9 is paired with React 19. The scene uses procedural geometry rather than a remote model. Content remains available when WebGL is unavailable or reduced motion is enabled.
 
-Sound is off by default. No autoplay. Content and core controls remain usable without sound or WebGL.
-
-## Guide features
-
-- Nine PDF skills with search, group filters and copyable install commands
-- Interactive Designer / Animator / Library workflow tabs
-- Seven PDF inspiration sources and seven example websites
-- Editable starter-prompt builder with clipboard action
-- Persistent launch checklist and progress indicator
-- Optional sound toggle, reduced-motion support and responsive navigation
+## Field guide
+- Designer → Animator → Library workflow
+- Nine skills with live search, category filters and copyable commands
+- Reference sites and examples from the source guide
+- Creative brief builder with generated prompt and copy action
+- Persistent launch checklist
+- Responsive navigation, keyboard focus states and reduced-motion support
+- Optional sound; no autoplay
 
 ## Deploy
+GitHub Pages builds and publishes the Vite `dist` directory through `.github/workflows/deploy-pages.yml`.
 
-Vercel: project root `./`, build command `npm run build`, output directory `dist`.
-
-GitHub Pages workflow builds and publishes `dist`.
-
-## Licences and attribution
-
-ThreeUI Community is MIT licensed. Bundled fonts and third-party assets may carry separate notices; review upstream notices before redistribution. Inspiration websites are credited and linked; their showcased source code and proprietary assets are not copied.
-
-- [ThreeUI Community](https://github.com/MengTo/threeui)
+## Attribution and licences
+Review each upstream licence and current terms before redistribution. Inspiration sites are linked for study; their source code, logos and proprietary assets are not copied.
+- [React Three Fiber documentation](https://r3f.docs.pmnd.rs/getting-started/introduction)
+- [Drei repository](https://github.com/pmndrs/drei)
 - [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
-- [Research benchmark](docs/research-benchmark.md)
+- [Design research benchmark](docs/research-benchmark.md)
 
 Canonical agent skills are in `.agents/skills/`, mirrored to `.claude/skills/` and `.github/skills/`.
