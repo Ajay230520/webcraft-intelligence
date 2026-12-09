@@ -60,7 +60,7 @@ section{padding:88px 0}.section-head{display:flex;justify-content:space-between;
 .motion-demo-card small{font:10px var(--mono);color:var(--blue)}
 .motion-demo-card strong{display:block;font:600 27px/1.1 var(--serif);margin:12px 0}
 .motion-demo-card p{font-size:12px;color:var(--muted);margin:0}
-.motion-stage[data-mode="float"] .motion-demo-card{animation:demo-float 3s ease-in-out infinite}
+.motion-stage[data-mode="float"] .motion-demo-card{animation:demo-float var(--motion-speed,3s) ease-in-out infinite}
 @keyframes demo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
 .motion-stage[data-mode="reveal"] .motion-demo-card{animation:demo-reveal .7s var(--motion-ease) both}
 @keyframes demo-reveal{from{opacity:0;transform:translateY(38px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -154,7 +154,7 @@ document.getElementById('menu').addEventListener('click',()=>document.getElement
 (function(){
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const toggle=document.getElementById('motionToggle');
- if(toggle){if(reduced){document.body.classList.add('motion-paused');toggle.setAttribute('aria-pressed','false');toggle.querySelector('span').textContent='Motion off';toggle.setAttribute('aria-label','Enable decorative motion')}toggle.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');toggle.setAttribute('aria-pressed',String(!paused));toggle.querySelector('span').textContent=paused?'Motion off':'Motion on';toggle.setAttribute('aria-label',paused?'Enable decorative motion':'Pause decorative motion')})}
+ if(toggle){if(reduced){document.body.classList.add('motion-paused');toggle.setAttribute('aria-pressed','false');toggle.querySelector('span').textContent='Motion off';toggle.setAttribute('aria-label','Motion disabled by system preference');toggle.disabled=true}toggle.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');toggle.setAttribute('aria-pressed',String(!paused));toggle.querySelector('span').textContent=paused?'Motion off':'Motion on';toggle.setAttribute('aria-label',paused?'Enable decorative motion':'Pause decorative motion')})}
  const progress=document.getElementById('scrollProgress');
  let ticking=false;
  function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';ticking=false}
