@@ -1,5 +1,6 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
+import * as Tone from "tone";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Check, Copy, ExternalLink, Menu, Search, Volume2, VolumeX, X, Sparkles, MousePointer2 } from "lucide-react";
 import StudioScene from "./StudioScene.jsx";
@@ -35,24 +36,26 @@ class SceneBoundary extends Component {
   render() { return this.state.failed ? <div className="scene-static"><span>FIELD STUDY / 001</span><b>Ideas<br/>in orbit.</b></div> : this.props.children; }
 }
 function makeSound() {
-  let context;
+  let synth;
   return async (kind) => {
-    try {
-      const Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio) return;
-      context ||= new Audio();
-      if (context.state === "suspended") await context.resume();
-      const [from,to,duration] = ({tap:[440,520,.045],select:[420,640,.085],copy:[660,880,.1],done:[520,780,.16]})[kind] || [440,520,.045];
-      const osc=context.createOscillator(), gain=context.createGain();
-      osc.type="sine"; osc.frequency.setValueAtTime(from,context.currentTime); osc.frequency.exponentialRampToValueAtTime(to,context.currentTime+duration);
-      gain.gain.setValueAtTime(.0001,context.currentTime); gain.gain.exponentialRampToValueAtTime(.018,context.currentTime+.008); gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+duration);
-      osc.connect(gain); gain.connect(context.destination); osc.start(); osc.stop(context.currentTime+duration+.01);
-    } catch { /* Sound is optional. */ }
+    await Tone.start();
+    synth ||= new Tone.Synth({
+      oscillator: { type: "sine" },
+      envelope: { attack: 0.006, decay: 0.09, sustain: 0, release: 0.08 },
+    }).toDestination();
+    const notes = {
+      tap: ["G5", "32n", 0.12],
+      select: ["C6", "16n", 0.14],
+      copy: ["E6", "16n", 0.16],
+      done: ["G5", "8n", 0.18],
+    };
+    const [note, duration, velocity] = notes[kind] || notes.tap;
+    synth.triggerAttackRelease(note, duration, undefined, velocity);
   };
 }
 
 export default function App() {
-  const [soundOn,setSoundOn]=useState(false), sound=useMemo(makeSound,[]);
+  const [soundOn,setSoundOn]=useState(false), sound=useMemo(makeSound,[]);\n  const toggleSound=async()=>{if(soundOn){setSoundOn(false);return;}try{await sound("select");setSoundOn(true);}catch(error){console.warn("Audio could not start:",error);setSoundOn(false);}};
   const [menuOpen,setMenuOpen]=useState(false), [activeFilter,setActiveFilter]=useState("all"), [search,setSearch]=useState("");
   const [activePhase,setActivePhase]=useState("01");
   const [completed,setCompleted]=useState(()=>{try{return JSON.parse(localStorage.getItem("webcraft-checks")||"[]")}catch{return[]}});
@@ -102,7 +105,7 @@ After approval, use React Three Fiber + Drei only for a meaningful 3D scene, GSA
     <header className="topbar">
       <a className="brand-lockup" href="#home" aria-label="WebCraft home"><span className="brand-mark">w.</span><span>webcraft<small>FIELD NOTES FOR THE WEB</small></span></a>
       <nav className={menuOpen?"nav-links is-open":"nav-links"} aria-label="Main navigation">{[["The method","method"],["The skills","skills"],["References","references"],["Make a brief","brief"],["Field check","checklist"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
-      <div className="topbar-actions"><button className="sound-toggle" onClick={()=>setSoundOn(v=>!v)} aria-pressed={soundOn} aria-label={soundOn?"Turn sound off":"Turn sound on"}>{soundOn?<Volume2 size={16}/>:<VolumeX size={16}/>}<span>{soundOn?"Sound on":"Sound off"}</span></button><button className="topbar-cta" onClick={()=>scrollTo("brief")}>Start a project <ArrowUpRight size={15}/></button><button className="mobile-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></div>
+      <div className="topbar-actions"><button className="sound-toggle" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn?"Turn sound off":"Turn sound on"}>{soundOn?<Volume2 size={16}/>:<VolumeX size={16}/>}<span>{soundOn?"Sound on":"Sound off"}</span></button><button className="topbar-cta" onClick={()=>scrollTo("brief")}>Start a project <ArrowUpRight size={15}/></button><button className="mobile-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></div>
     </header>
     <main id="home">
       <section className="hero">
