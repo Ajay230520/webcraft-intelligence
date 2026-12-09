@@ -1,0 +1,28 @@
+name: Validate agent skills
+
+on:
+  push:
+    paths:
+      - ".agents/skills/**"
+      - "scripts/**"
+      - ".github/workflows/validate-skills.yml"
+  pull_request:
+    paths:
+      - ".agents/skills/**"
+      - "scripts/**"
+      - ".github/workflows/validate-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-skills.mjs
+      - run: node scripts/sync-skills.mjs
