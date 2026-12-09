@@ -22,7 +22,7 @@ It supports **Codex, Claude Code, Cursor, GitHub Copilot, and Gemini CLI** throu
 1. Read [AGENTS.md](AGENTS.md) for repository-wide agent behavior.
 2. Read [DESIGN.md](DESIGN.md) for this framework's visual language (reference only; do not impose it on client projects).
 3. Review [framework architecture](docs/architecture.md) and [project workflow](docs/project-workflow.md).
-4. Learn [documentation standards](docs/documentation-standards.md) and [visual communication](docs/visual-communication.md).
+4. Learn [documentation standards](docs/documentation-standards.md) and [visual communication](docs/visual-communication.md), [iconography](docs/iconography.md), and [the design brief template](templates/design-brief.md).
 5. Set up agents using [the installation guide](docs/agent-setup.md).
 6. Review [the research benchmark](docs/research-benchmark.md) for patterns observed in leading open-source projects.
 
