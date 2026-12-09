@@ -17,7 +17,7 @@ Use visuals to make product value, workflows, data, and decisions easier to unde
 | Teach a process | Step-by-step visual / storyboard | One overloaded infographic |
 | Explain data geography | Map with legend, scale and source | Decorative map without context |
 
-## Attention hierarchy
+## Iconography\n\nChoose one consistent icon family per product. See [iconography standards](iconography.md) for practical options, licensing checks, and accessibility rules.\n\n## Attention hierarchy
 
 Design a deliberate scan path:
 1. **Orientation:** what is this and who is it for?
