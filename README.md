@@ -26,6 +26,12 @@ It supports **Codex, Claude Code, Cursor, GitHub Copilot, and Gemini CLI** throu
 5. Set up agents using [the installation guide](docs/agent-setup.md).
 6. Review [the research benchmark](docs/research-benchmark.md) for patterns observed in leading open-source projects.
 
+## Interactive website guide
+
+A friendly, step-by-step walkthrough is available in the repository's [interactive WebCraft guide](https://ajay230520.github.io/webcraft-intelligence/). It explains the framework's nine built-in skills, the nine external recommendations from the supplied website-skills PDF, agent setup paths, inspiration sources, a copyable starter prompt, and a launch checklist.
+
+To publish it, enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once. The workflow at `.github/workflows/deploy-pages.yml` deploys the root `index.html` whenever it changes on `main`. The first deployment may take a few minutes.
+
 ## Skills
 
 Canonical skills live in `.agents/skills/`.
