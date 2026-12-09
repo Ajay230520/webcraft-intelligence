@@ -1,6 +1,6 @@
 import React, { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, ContactShadows, Environment } from "@react-three/drei";
+import { Float, MeshDistortMaterial, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 
 function Sculpture() {
@@ -50,7 +50,6 @@ function SceneContents() {
       <pointLight position={[-4, -2, 2]} intensity={1.8} color="#d66b43" />
       <Sculpture />
       <ContactShadows position={[0, -1.55, 0]} opacity={0.24} scale={5} blur={2.6} far={3} />
-      <Environment preset="studio" />
     </>
   );
 }
