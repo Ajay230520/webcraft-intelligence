@@ -25,13 +25,63 @@ section{padding:88px 0}.section-head{display:flex;justify-content:space-between;
 @media(max-width:850px){.hero-grid,.prompt-layout{grid-template-columns:1fr}.hero-art{min-height:340px}.hero{padding-top:60px}.section-head{align-items:start;flex-direction:column}.inspiration-grid{grid-template-columns:repeat(2,1fr)}.install-panel{grid-template-columns:1fr}.step{grid-template-columns:45px 1fr}.step-tag{grid-column:2;text-align:left}.nav{display:none;position:absolute;top:71px;left:0;right:0;background:var(--paper);padding:20px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:start}.nav.open{display:flex}.menu{display:block}.nav-cta{display:none}}
 @media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}section{padding:65px 0}.hero{padding:50px 0}.hero-grid{gap:30px}h1{font-size:53px}.hero-copy{font-size:15px}.hero-art{min-height:310px}.path-grid,.skill-grid,.checks,.checklist{grid-template-columns:1fr}.path-card{min-height:150px}.path-card h3{margin-top:17px}.inspiration-grid{grid-template-columns:1fr 1fr}.step{padding:17px 14px;gap:12px}.step-no{font-size:10px}.step h3{font-size:17px}.skill{padding:16px}.toolbar{align-items:stretch}.search{width:100%}.install-panel{padding:18px}.prompt-output{font-size:10px;padding:14px}.footer-inner{align-items:start;flex-direction:column}.trust-inner{gap:10px}.trust-inner span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Motion system: expressive, restrained, and accessible */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60;transform-origin:left}
+.motion-toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 11px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.motion-toggle .motion-dot{width:7px;height:7px;border-radius:50%;background:#4f9d68;box-shadow:0 0 0 3px #4f9d6820}
+.motion-toggle[aria-pressed="false"] .motion-dot{background:#999;box-shadow:none}
+.hero .eyebrow,.hero h1,.hero-copy,.hero-actions,.hero-note,.hero-art{animation:hero-enter .85s var(--motion-ease) both}
+.hero h1{animation-delay:.08s}.hero-copy{animation-delay:.16s}.hero-actions{animation-delay:.23s}.hero-note{animation-delay:.3s}.hero-art{animation-delay:.12s}
+@keyframes hero-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.orbit{animation:orbit-turn 24s linear infinite}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+.float-card{animation:float-drift 5s ease-in-out infinite}
+@keyframes float-drift{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--motion-ease),transform .7s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.skill,.path-card,.step,.inspo,.check-card{transform-style:preserve-3d;transition:transform .28s var(--motion-ease),border-color .25s,box-shadow .25s}
+.skill:hover,.path-card:hover,.step:hover,.check-card:hover{border-color:#9aa9e8;box-shadow:0 16px 34px #20231f12}
+.skill:focus-within,.inspo:focus-visible{outline:3px solid #4267df55;outline-offset:3px}
+.btn,.nav-cta,.tab,.filter,.copy,.motion-toggle{transition:transform .22s var(--motion-ease),background .22s,color .22s,border-color .22s,box-shadow .22s}
+.btn:hover,.nav-cta:hover{box-shadow:0 9px 20px #4267df25}
+.motion-lab{background:#e9e6dc}
+.motion-lab-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch}
+.motion-controls{display:flex;flex-direction:column;gap:10px}
+.motion-choice{display:flex;align-items:center;justify-content:space-between;text-align:left;border:1px solid #d6d2c7;background:#f8f6f0;padding:14px 16px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink)}
+.motion-choice span{font:10px var(--mono);color:var(--muted);font-weight:400}
+.motion-choice[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.motion-choice[aria-pressed="true"] span{color:var(--lime)}
+.motion-stage{min-height:285px;border-radius:18px;background:#20231f;color:#f5f2eb;display:grid;place-items:center;position:relative;overflow:hidden;padding:24px}
+.motion-stage:before,.motion-stage:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:240px;height:240px}
+.motion-stage:after{width:330px;height:330px;border-style:dashed}
+.motion-demo-card{position:relative;z-index:1;width:min(100%,300px);background:#fbfaf6;color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 20px 45px #0003;transition:transform .5s var(--motion-ease),opacity .4s}
+.motion-demo-card small{font:10px var(--mono);color:var(--blue)}
+.motion-demo-card strong{display:block;font:600 27px/1.1 var(--serif);margin:12px 0}
+.motion-demo-card p{font-size:12px;color:var(--muted);margin:0}
+.motion-stage[data-mode="float"] .motion-demo-card{animation:demo-float 3s ease-in-out infinite}
+@keyframes demo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+.motion-stage[data-mode="reveal"] .motion-demo-card{animation:demo-reveal .7s var(--motion-ease) both}
+@keyframes demo-reveal{from{opacity:0;transform:translateY(38px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.motion-stage[data-mode="tilt"] .motion-demo-card{transform:perspective(700px) rotateY(-13deg) rotateX(7deg)}
+.motion-strength{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;color:var(--muted)}
+.motion-strength input{width:145px;accent-color:var(--blue)}
+.motion-caption{font-size:11px;color:#c0c4b9;position:absolute;bottom:13px;left:16px;z-index:2}
+body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{animation-play-state:paused!important;scroll-behavior:auto!important}
+@media(max-width:850px){.motion-lab-grid{grid-template-columns:1fr}.motion-stage{min-height:250px}}
+@media(max-width:600px){.motion-toggle{font-size:0;padding:9px}.motion-toggle .motion-dot{width:8px;height:8px}.motion-stage{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero .eyebrow,.hero h1,.hero-copy,.hero-actions,.hero-note,.hero-art{animation:none}.orbit,.float-card,.motion-stage[data-mode="float"] .motion-demo-card{animation:none}}
+
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:min(1160px,calc(100% - 44px))"><a class="brand" href="#top"><span class="brandmark">W</span> webcraft<span style="color:var(--blue)">.</span></a><nav class="nav" id="nav"><a href="#roadmap">The roadmap</a><a href="#framework-skills">Our 9 skills</a><a href="#skills">PDF toolkit</a><a href="#install">Install</a><a href="#inspiration">Inspiration</a><a href="#prompt">Starter prompt</a><a href="#checks">Final checks</a></nav><div style="display:flex;gap:10px;align-items:center"><a class="nav-cta" href="#roadmap">Start the guide ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div></div></header>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:min(1160px,calc(100% - 44px))"><a class="brand" href="#top"><span class="brandmark">W</span> webcraft<span style="color:var(--blue)">.</span></a><nav class="nav" id="nav"><a href="#roadmap">The roadmap</a><a href="#framework-skills">Our 9 skills</a><a href="#skills">PDF toolkit</a><a href="#install">Install</a><a href="#inspiration">Inspiration</a><a href="#prompt">Starter prompt</a><a href="#checks">Final checks</a></nav><div style="display:flex;gap:10px;align-items:center"><a class="nav-cta" href="#roadmap">Start the guide ↗</a><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" aria-label="Pause decorative motion"><i class="motion-dot"></i><span>Motion on</span></button><button class="menu" id="menu" aria-label="Open navigation">☰</button></div></div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A practical field guide · beginner friendly</div><h1>Make a website that feels <em>like you.</em></h1><p class="hero-copy">AI can write the code. Your taste, references and decisions make the website worth remembering. This guide helps you go from a blank folder to a polished site—one calm step at a time.</p><div class="hero-actions"><a class="btn btn-primary" href="#roadmap">Let's build something ↗</a><a class="btn btn-quiet" href="#skills">Meet the 9 skills ↓</a></div><div class="hero-note">No design degree needed. No need to memorise every command.</div></div><div class="hero-art"><div class="art-top"><span class="mini-label">WEBCRAFT / FIELD NOTES 001</span><span class="dots"><i></i><i></i><i></i></span></div><div class="orbit"></div><div class="art-window"><div class="dots"><i></i><i></i><i></i></div><div class="mini-label" style="margin-top:22px">YOUR NEXT WEBSITE</div><div class="art-title">Less generic.<br><span>More you.</span></div><div class="art-line"></div><div class="art-line short"></div><span class="art-pill">DESIGN WITH INTENTION ✳</span></div><div class="float-card"><strong>01 → 09</strong><span>Small steps. Better websites.</span></div></div></div></section>
 <div class="trust-strip"><div class="wrap trust-inner"><span><b>01</b> Design with taste</span><span><b>02</b> Motion with purpose</span><span><b>03</b> Reuse smart components</span><span><b>04</b> Check before you ship</span></div></div>
+<section class="motion-lab" id="motion-lab"><div class="wrap"><div class="section-head"><div><div class="kicker">Try it yourself / interactive motion lab</div><h2>Motion should feel good.<br>Not get in the way.</h2></div><p>Switch between three simple patterns and see how the same component can respond. This is the kind of motion your agent should build with intention.</p></div><div class="motion-lab-grid"><div><div class="motion-controls" role="group" aria-label="Choose a motion example"><button class="motion-choice" data-motion="float" aria-pressed="true">01 · Gentle float <span>Ambient depth</span></button><button class="motion-choice" data-motion="reveal" aria-pressed="false">02 · Scroll reveal <span>Entrance cue</span></button><button class="motion-choice" data-motion="tilt" aria-pressed="false">03 · Perspective tilt <span>Pointer response</span></button></div><label class="motion-strength"><span>Motion intensity</span><input id="motionStrength" type="range" min="1" max="10" value="5"><output id="motionStrengthValue">5 / 10</output></label></div><div class="motion-stage" id="motionStage" data-mode="float"><article class="motion-demo-card"><small>WEBCRAFT / INTERACTION STUDY</small><strong>Small details.<br>Big difference.</strong><p>Use motion to explain, guide, or confirm—not just decorate.</p></article><span class="motion-caption">LIVE PREVIEW · CHANGE THE CONTROLS</span></div></div></div></section>
 <section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="kicker">The big picture / 01</div><h2>Three skill groups.<br>One better workflow.</h2></div><p>Think of these as your tiny creative team. One helps decide how it should look, one handles movement, and one gives you ready-made building blocks.</p></div><div class="path-grid"><article class="path-card"><span class="path-num">01 / THE DESIGNER</span><h3>Give the page a point of view.</h3><p>Pick a visual direction, make a plan, and avoid the copy-paste AI look.</p></article><article class="path-card"><span class="path-num">02 / THE ANIMATOR</span><h3>Make movement feel natural.</h3><p>Bring in scroll effects, thoughtful interactions and 3D—without making the page heavy.</p></article><article class="path-card"><span class="path-num">03 / THE LIBRARY</span><h3>Don't rebuild every wheel.</h3><p>Browse finished sections and effects. Choose one useful piece and make it yours.</p></article></div></div></section>
 <section class="guide"><div class="wrap"><div class="section-head"><div><div class="kicker">Your build journey / 02</div><h2>From “I have an idea”<br>to “it's live”.</h2></div><p>Follow this order. It keeps decisions simple and makes it easier to spot what went wrong if a tool doesn't install.</p></div><div class="step-list">
 <div class="step"><div class="step-no">STEP 01</div><div><h3>Get your project ready</h3><p>Open your website project in a terminal. Pick your AI coding agent. You'll install skills once, then reuse them whenever you build.</p></div><div class="step-tag">5 minutes</div></div>
@@ -99,5 +149,24 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
 const boxes=[...document.querySelectorAll('#checklist input')];function updateChecks(){let n=0;boxes.forEach(b=>{const saved=localStorage.getItem('webcraft-'+b.dataset.id)==='1';b.checked=saved;b.closest('label').classList.toggle('done',saved);if(saved)n++});document.getElementById('progressText').textContent=n+' / '+boxes.length+' done';document.getElementById('progressFill').style.width=(n/boxes.length*100)+'%'}boxes.forEach(b=>b.addEventListener('change',()=>{localStorage.setItem('webcraft-'+b.dataset.id,b.checked?'1':'0');updateChecks()}));updateChecks();
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+
+/* Progressive enhancement: reveal, progress, tilt, and motion playground */
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const toggle=document.getElementById('motionToggle');
+ if(toggle){if(reduced){document.body.classList.add('motion-paused');toggle.setAttribute('aria-pressed','false');toggle.querySelector('span').textContent='Motion off';toggle.setAttribute('aria-label','Enable decorative motion')}toggle.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');toggle.setAttribute('aria-pressed',String(!paused));toggle.querySelector('span').textContent=paused?'Motion off':'Motion on';toggle.setAttribute('aria-label',paused?'Enable decorative motion':'Pause decorative motion')})}
+ const progress=document.getElementById('scrollProgress');
+ let ticking=false;
+ function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';ticking=false}
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});updateProgress();
+ const revealTargets=document.querySelectorAll('main section:not(.hero),.trust-strip .trust-inner > span,.footer-inner');
+ revealTargets.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',Math.min(i%4,3)*70+'ms')});
+ if('IntersectionObserver' in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add('is-visible'));
+ if(!reduced&&window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.skill,.path-card,.check-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-2px)' });card.addEventListener('pointerleave',()=>card.style.transform='')})}
+ const stage=document.getElementById('motionStage'),strength=document.getElementById('motionStrength'),strengthValue=document.getElementById('motionStrengthValue');
+ document.querySelectorAll('[data-motion]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));stage.dataset.mode=btn.dataset.motion;stage.querySelector('.motion-demo-card').style.setProperty('--demo-intensity',strength.value)}));
+ if(strength){strength.addEventListener('input',()=>{strengthValue.textContent=strength.value+' / 10';stage.querySelector('.motion-demo-card').style.setProperty('--demo-intensity',strength.value);stage.style.setProperty('--motion-speed',(1.5+(10-strength.value)*.35)+'s')})}
+})();
+
 </script>
 </body></html>
